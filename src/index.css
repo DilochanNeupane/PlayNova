@@ -1,0 +1,301 @@
+/* ==========================================================================
+   PLAYNOVA — Design System
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/*  CSS Variable System — Design Tokens
+   ------------------------------------------------------------------ */
+
+:root {
+  /* ── Colors ── */
+  --pn-bg: #101827;
+  --pn-bg-secondary: #172235;
+  --pn-primary: #D62839;
+  --pn-primary-hover: #a81e2d;
+  --pn-saffron: #F4B942;
+  --pn-teal: #2A9D8F;
+  --pn-text: #FFF7E8;
+  --pn-text-muted: #A7B0C0;
+
+  /* ── Typography ── */
+  --pn-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pn-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
+    "Liberation Mono", monospace;
+
+  /* ── Font sizes ── */
+  --pn-text-xs: 0.75rem;   /* 12px */
+  --pn-text-sm: 0.875rem;  /* 14px */
+  --pn-text-base: 1rem;    /* 16px */
+  --pn-text-md: 1.125rem;  /* 18px */
+  --pn-text-lg: 1.25rem;   /* 20px */
+  --pn-text-xl: 1.5rem;    /* 24px */
+  --pn-text-2xl: 1.875rem; /* 30px */
+  --pn-text-3xl: 2.25rem;  /* 36px */
+  --pn-text-4xl: 3rem;     /* 48px */
+
+  /* ── Line heights ── */
+  --pn-leading-tight: 1.2;
+  --pn-leading-normal: 1.5;
+  --pn-leading-relaxed: 1.75;
+
+  /* ── Font weights ── */
+  --pn-font-weight-normal: 400;
+  --pn-font-weight-medium: 500;
+  --pn-font-weight-semibold: 600;
+  --pn-font-weight-bold: 700;
+
+  /* ── Spacing ── */
+  --pn-space-1: 0.25rem;   /* 4px */
+  --pn-space-2: 0.5rem;    /* 8px */
+  --pn-space-3: 0.75rem;   /* 12px */
+  --pn-space-4: 1rem;      /* 16px */
+  --pn-space-5: 1.25rem;   /* 20px */
+  --pn-space-6: 1.5rem;    /* 24px */
+  --pn-space-8: 2rem;      /* 32px */
+  --pn-space-10: 2.5rem;   /* 40px */
+  --pn-space-12: 3rem;     /* 48px */
+
+  /* ── Border radius ── */
+  --pn-radius-sm: 4px;
+  --pn-radius-md: 8px;
+  --pn-radius-lg: 12px;
+  --pn-radius-xl: 16px;
+  --pn-radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --pn-transition-fast: 150ms ease;
+  --pn-transition-base: 250ms ease;
+  --pn-transition-smooth: 350ms ease;
+
+  /* ── Breakpoints ── */
+  --pn-breakpoint-sm: 640px;
+  --pn-breakpoint-md: 768px;
+  --pn-breakpoint-lg: 1024px;
+  --pn-breakpoint-xl: 1280px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reset & Global Styles
+   ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--pn-font-sans);
+  font-size: var(--pn-text-base);
+  font-weight: var(--pn-font-weight-normal);
+  line-height: var(--pn-leading-normal);
+  color: var(--pn-text);
+  background: var(--pn-bg);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography
+   ------------------------------------------------------------------ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--pn-space-4);
+  font-family: var(--pn-font-sans);
+  font-weight: var(--pn-font-weight-bold);
+  line-height: var(--pn-leading-tight);
+  color: var(--pn-text);
+}
+
+h1 {
+  font-size: var(--pn-text-4xl);
+}
+h2 {
+  font-size: var(--pn-text-3xl);
+}
+h3 {
+  font-size: var(--pn-text-2xl);
+}
+h4 {
+  font-size: var(--pn-text-xl);
+}
+h5 {
+  font-size: var(--pn-text-lg);
+}
+h6 {
+  font-size: var(--pn-text-md);
+}
+
+p {
+  margin: 0 0 var(--pn-space-4);
+  color: var(--pn-text);
+}
+
+a {
+  color: var(--pn-saffron);
+  text-decoration: none;
+  transition: color var(--pn-transition-fast);
+}
+
+a:hover {
+  color: var(--pn-primary);
+}
+
+code {
+  font-family: var(--pn-font-mono);
+  font-size: 0.875em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable Button Styles
+   ------------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pn-space-2);
+  padding: var(--pn-space-3) var(--pn-space-6);
+  font-family: inherit;
+  font-size: var(--pn-text-base);
+  font-weight: var(--pn-font-weight-medium);
+  line-height: 1;
+  color: var(--pn-text);
+  background: transparent;
+  border: 1px solid var(--pn-text-muted);
+  border-radius: var(--pn-radius-md);
+  cursor: pointer;
+  transition: all var(--pn-transition-base);
+}
+
+.btn:hover {
+  border-color: var(--pn-text);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--pn-saffron);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--pn-primary);
+  border-color: var(--pn-primary);
+  color: var(--pn-text);
+}
+
+.btn--primary:hover {
+  background: var(--pn-primary-hover);
+  border-color: var(--pn-primary-hover);
+}
+
+.btn--saffron {
+  background: var(--pn-saffron);
+  border-color: var(--pn-saffron);
+  color: #101827;
+}
+
+.btn--saffron:hover {
+  filter: brightness(0.92);
+}
+
+.btn--teal {
+  background: var(--pn-teal);
+  border-color: var(--pn-teal);
+  color: var(--pn-text);
+}
+
+.btn--teal:hover {
+  filter: brightness(0.9);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--pn-text-muted);
+}
+
+.btn--ghost:hover {
+  color: var(--pn-text);
+  background: var(--pn-bg-secondary);
+}
+
+.btn--sm {
+  padding: var(--pn-space-2) var(--pn-space-4);
+  font-size: var(--pn-text-sm);
+  border-radius: var(--pn-radius-sm);
+}
+
+.btn--lg {
+  padding: var(--pn-space-4) var(--pn-space-8);
+  font-size: var(--pn-text-lg);
+  border-radius: var(--pn-radius-lg);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout Foundations
+   ------------------------------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--pn-space-4);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Responsive Foundations
+   ------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: var(--pn-text-3xl);
+  }
+  h2 {
+    font-size: var(--pn-text-2xl);
+  }
+  h3 {
+    font-size: var(--pn-text-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--pn-space-3);
+  }
+}
