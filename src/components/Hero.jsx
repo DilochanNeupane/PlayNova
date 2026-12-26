@@ -17,19 +17,19 @@ export default function Hero() {
         <div className="hero__content">
           <span className="hero__label">THE HOME OF FREE ONLINE GAMES</span>
           <h1 id="hero-heading" className="hero__title display-lg">
-            Play More.<br />
-            <span className="hero__title-accent">Discover Your Next Adventure.</span>
+            Adventure starts here.<br />
+            <span className="hero__title-accent">Your next game awaits.</span>
           </h1>
           <p className="hero__description lead">
-            Explore hundreds of free online games from the Himalayas to the world.
-            No downloads. Just endless play.
+            Discover your next favourite game. Explore a universe of free online
+            adventures from the Himalayas to the world.
           </p>
           <div className="hero__actions">
             <a href="/explore" className="btn btn--primary btn--lg">
               Explore Games
             </a>
-            <a href="#" className="btn btn--ghost btn--lg">
-              How It Works
+            <a href="/explore?category=all" className="btn btn--ghost btn--lg">
+              Discover What's New
             </a>
           </div>
         </div>

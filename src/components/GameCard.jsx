@@ -41,5 +41,5 @@ export default function GameCard({ game, variant = 'standard' }) {
         </div>
       </div>
     </a>
-  )
+  );
 }

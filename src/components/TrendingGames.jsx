@@ -24,7 +24,7 @@ export default function TrendingGames() {
             <GameCard
               key={game.id}
               game={game}
-              variant={index === 0 ? 'featured' : 'standard'}
+              variant={index === 0 ? 'featured' : index === 1 ? 'wide' : 'standard'}
             />
           ))}
         </div>

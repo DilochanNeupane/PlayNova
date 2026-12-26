@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 const NAV_LINKS = [
   { name: 'Home', href: '/' },
   { name: 'Explore', href: '/explore' },
-  { name: 'Categories', href: '/explore' },
+  { name: 'Categories', href: '/explore?category=all' },
+  { name: 'Trending', href: '/explore' },
 ];
 
 export default function Navbar() {
@@ -70,11 +71,11 @@ export default function Navbar() {
               <path d="M21 21l-4.35-4.35" />
             </svg>
           </button>
-          <Link to="/sign-in" className="btn btn--sm">
+          <Link to="/sign-in" className="btn btn--sm btn--ghost">
             Sign In
           </Link>
-          <Link to="/play" className="btn btn--saffron btn--sm">
-            Play Free
+          <Link to="/play" className="btn btn--sm btn--primary">
+            Play Now
           </Link>
         </div>
 
@@ -135,8 +136,8 @@ export default function Navbar() {
           <Link to="/sign-in" className="btn btn--ghost btn--sm" onClick={closeMenu}>
             Sign In
           </Link>
-          <Link to="/play" className="btn btn--saffron btn--sm" onClick={closeMenu}>
-            Play Free
+          <Link to="/play" className="btn btn--primary btn--sm" onClick={closeMenu}>
+            Play Now
           </Link>
         </div>
       </div>

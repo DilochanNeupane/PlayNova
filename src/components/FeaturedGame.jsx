@@ -1,4 +1,4 @@
-import { featuredGame, homeStats } from '../data/demoData';
+import { featuredGame } from '../data/demoData';
 
 export default function FeaturedGame() {
   return (
@@ -9,7 +9,7 @@ export default function FeaturedGame() {
             <span className="featured-game__badge uppercase-sm">
               Featured
             </span>
-            <h2 id="featured-heading" className="featured-game__title display-md">
+            <h2 id="featured-heading" className="featured-game__title display-lg">
               {featuredGame.title}
             </h2>
             <p className="featured-game__description lead">
