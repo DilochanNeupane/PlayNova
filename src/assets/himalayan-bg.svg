@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="60%" stop-color="#101827" />
+      <stop offset="100%" stop-color="#172235" />
+    </linearGradient>
+    <linearGradient id="moonGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+    </linearGradient>
+    <filter id="peakGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Cinematic dark navy sky -->
+  <rect width="1920" height="1080" fill="url(#skyGradient)" />
+
+  <!-- Subtle moonlight glow -->
+  <circle cx="1450" cy="220" r="140" fill="url(#moonGlow)" />
+  <circle cx="1470" cy="210" r="22" fill="#e6f4ff" filter="url(#peakGlow)" />
+
+  <!-- Distant mountain range (dark silhouettes) -->
+  <path d="M0 1080 L120 700 L260 820 L420 560 L580 760 L720 620 L900 800 L1060 660 L1240 780 L1400 700 L1560 820 L1720 680 L1920 860 L1920 1080 Z" fill="#131c2e" />
+  <path d="M0 1080 L90 640 L220 780 L360 520 L500 720 L640 580 L780 760 L920 620 L1080 740 L1220 640 L1380 760 L1520 700 L1660 800 L1800 660 L1920 780 L1920 1080 Z" fill="#142034" opacity="0.85" />
+
+  <!-- Snow-covered front Himalayan peaks -->
+  <path d="M0 1080 L280 420 L460 620 L620 360 L780 560 L940 320 L1080 520 L1220 380 L1420 560 L1580 360 L1720 540 L1840 440 L1920 560 L1920 1080 Z" fill="#0f172a" />
+  <path d="M0 1080 L260 400 L420 590 L580 340 L740 530 L900 300 L1040 490 L1180 360 L1360 530 L1520 340 L1680 510 L1800 420 L1920 540 L1920 1080 Z" fill="#101827" />
+
+  <!-- Snow caps -->
+  <path d="M250 430 L280 410 L310 430 Z M390 600 L420 580 L450 600 Z M590 350 L620 335 L650 350 Z M750 540 L780 525 L810 540 Z M910 310 L940 300 L970 310 Z M1050 500 L1080 485 L1110 500 Z M1230 390 L1260 375 L1290 390 Z M1430 550 L1460 535 L1490 550 Z M1590 370 L1620 355 L1650 370 Z M1730 530 L1760 515 L1790 530 Z" fill="#e8f5ff" opacity="0.95" />
+
+  <!-- Mid-foreground snowy slopes -->
+  <path d="M0 1080 L200 900 L380 800 L560 920 L740 840 L920 900 L1100 860 L1280 820 L1460 880 L1640 800 L1820 900 L1920 880 L1920 1080 Z" fill="#141e30" opacity="0.9" />
+  <path d="M400 980 L420 940 L440 980 Z M700 960 L720 920 L740 960 Z M1000 970 L1020 930 L1040 970 Z M1300 950 L1320 910 L1340 950 Z M1600 960 L1620 920 L1640 960 Z" fill="#e8f5ff" opacity="0.85" />
+
+  <!-- Subtle atmospheric haze band -->
+  <rect width="1920" height="220" y="860" fill="#0b1120" opacity="0.55" />
+
+  <!-- Nepal double-pennant flag (tasteful background placement, upper area) -->
+  <g transform="translate(150, 60) scale(0.85)">
+    <path d="M20 20 L180 100 L20 180 Z" fill="#D62839" stroke="#16233a" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M20 180 L180 300 L20 380 Z" fill="#D62839" stroke="#16233a" strokeWidth="4" strokeLinejoin="round" />
+    <path d="M60 88 Q70 88 70 104 Q70 120 60 120 Q50 120 50 104 Q50 88 60 88 Z" fill="#FFF7E8" />
+    <circle cx="104" cy="240" r="14" fill="#FFF7E8" />
+  </g>
+
+  <!-- Very subtle grid texture for depth -->
+  <rect width="1920" height="1080" fill="rgba(255,255,255,0.03)" />
+</svg>

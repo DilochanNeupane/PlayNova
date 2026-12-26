@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#101827" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#nr-bg)" />
+  <circle cx="520" cy="60" r="100" fill="#D62839" opacity="0.10" filter="url(#glow)" />
+  <path d="M120 260 L180 100 L240 260 Z" fill="#172235" stroke="#D62839" strokeWidth="4" strokeLinejoin="round" />
+  <path d="M150 140 L180 110 L210 140 Z" fill="#D62839" />
+  <rect x="140" y="220" width="20" height="40" rx="4" fill="#D62839" />
+  <rect x="200" y="220" width="20" height="40" rx="4" fill="#D62839" />
+  <line x1="60" y1="280" x2="110" y2="280" stroke="#D62839" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
+  <line x1="60" y1="295" x2="90" y2="295" stroke="#D62839" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
+  <line x1="530" y1="280" x2="580" y2="280" stroke="#D62839" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
+  <line x1="530" y1="295" x2="560" y2="295" stroke="#D62839" strokeWidth="5" strokeLinecap="round" opacity="0.4" />
+  <path d="M30 30 L100 30 L30 100" fill="none" stroke="#D62839" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
+  <path d="M610 330 L540 330 L610 260" fill="none" stroke="#D62839" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
+</svg>
