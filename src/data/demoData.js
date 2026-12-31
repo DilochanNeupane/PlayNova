@@ -4,6 +4,8 @@
 
 /* Featured game spotlight — demo data only. No backend or gameplay. */
 
+import cosmicDrift from '../assets/cosmic-drift.svg';
+
 export const featuredGame = {
   id: 1,
   title: "Cosmic Drift",
@@ -14,7 +16,7 @@ export const featuredGame = {
   reviewCount: "1.2K",
   badge: "FEATURED",
   playCount: "500K+ plays",
-  image: "/src/assets/cosmic-drift.svg",
+  image: cosmicDrift,
 };
 
 export const homeStats = [

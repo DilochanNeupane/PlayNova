@@ -1,0 +1,332 @@
+/* ==========================================================================
+   PLAYNOVA — Cinematic Himalayan Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 80px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b1018;
+}
+
+/* ---- Background photograph + parallax ---- */
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: none;
+  transform: none;
+  transition: none;
+  pointer-events: none;
+}
+
+.hero:hover .hero__bg {
+  transform: none;
+}
+
+.hero__bg::after {
+  content: none;
+}
+
+.hero__bg-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform-origin: center;
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---- Gentle drifting mountain haze (soft light, no extra assets) ---- */
+
+.hero__atmosphere {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 26% at 68% 46%,
+      rgba(214, 228, 242, 0.22) 0%,
+      rgba(214, 228, 242, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 36% 18% at 34% 62%,
+      rgba(214, 228, 242, 0.14) 0%,
+      rgba(214, 228, 242, 0) 72%
+    );
+  filter: blur(26px);
+  will-change: transform;
+}
+
+/* ---- Cinematic overlay: dark left side for text, fade into the page ---- */
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 20, 0.62) 0%,
+      rgba(8, 12, 20, 0) 24%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 20, 0.88) 0%,
+      rgba(8, 12, 20, 0.72) 28%,
+      rgba(8, 12, 20, 0.34) 56%,
+      rgba(8, 12, 20, 0.08) 78%,
+      rgba(8, 12, 20, 0.28) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #111820 0%,
+      rgba(17, 24, 32, 0.88) 9%,
+      rgba(17, 24, 32, 0.4) 26%,
+      rgba(17, 24, 32, 0) 48%
+    );
+}
+
+/* ---- Flag planted on the ridge, swaying gently in the wind ---- */
+
+.hero__flag-rig {
+  position: absolute;
+  right: clamp(20px, 7vw, 110px);
+  bottom: clamp(64px, 13vh, 150px);
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+}
+
+.hero__flag-pole {
+  flex: 0 0 auto;
+  width: 3px;
+  height: clamp(150px, 21vh, 240px);
+  margin-top: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7f8a99 0%, #eef2f7 45%, #5f6a78 100%);
+  opacity: 0.92;
+}
+
+.hero__flag {
+  display: block;
+  width: clamp(78px, 9.5vw, 132px);
+  height: auto;
+  margin-top: 10px;
+  margin-left: -1px;
+  transform-origin: 0% 50%;
+  will-change: transform;
+  user-select: none;
+}
+
+/* ---- Hero content ---- */
+
+.hero__container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--pn-breakpoint-xl);
+  min-height: calc(100svh - 80px);
+  margin: 0 auto;
+  padding: 88px var(--pn-space-6) 56px;
+}
+
+.hero__content {
+  max-width: 920px;
+}
+
+.hero__label {
+  background: rgba(17, 24, 32, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero__title {
+  margin: 0 0 var(--pn-space-6);
+  font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff7ec;
+  text-shadow:
+    0 2px 28px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+  filter: none;
+  will-change: transform, opacity;
+}
+
+.hero__title-accent {
+  color: var(--pn-primary);
+  filter: none;
+  text-shadow:
+    0 2px 28px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(201, 45, 58, 0.35);
+}
+
+.hero__description {
+  margin: 0 0 var(--pn-space-10);
+  max-width: 50ch;
+  color: rgba(245, 235, 221, 0.88);
+  font-weight: var(--pn-font-weight-medium);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pn-space-3);
+  margin-bottom: var(--pn-space-12);
+}
+
+.hero__actions > div {
+  display: inline-flex;
+}
+
+.hero__actions .btn--primary {
+  box-shadow: 0 14px 34px rgba(201, 45, 58, 0.32);
+}
+
+.hero .btn--ghost {
+  color: var(--pn-text);
+  background: rgba(17, 24, 32, 0.42);
+  border-color: rgba(245, 235, 221, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero .btn--ghost:hover {
+  color: var(--pn-text);
+  background: rgba(33, 44, 53, 0.72);
+  border-color: rgba(245, 235, 221, 0.5);
+}
+
+.hero__scroll-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.hero__scroll {
+  animation: heroScrollPulse 3s ease-in-out infinite;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 900px) {
+  .hero__bg-image {
+    object-position: 58% 42%;
+  }
+
+  .hero__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 12, 20, 0.55) 0%,
+        rgba(8, 12, 20, 0.04) 26%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(8, 12, 20, 0.06) 34%,
+        rgba(8, 12, 20, 0.58) 68%,
+        #111820 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(8, 12, 20, 0.6) 0%,
+        rgba(8, 12, 20, 0.1) 72%
+      );
+  }
+
+  .hero__container {
+    padding: 80px var(--pn-space-5) 48px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 6.2vw, 3.5rem);
+  }
+
+  .hero__description {
+    font-size: var(--pn-text-lg);
+    margin-bottom: var(--pn-space-8);
+  }
+
+  .hero__actions {
+    margin-bottom: var(--pn-space-10);
+  }
+
+  .hero__flag-rig {
+    right: 20px;
+    bottom: 70px;
+  }
+
+  .hero__flag-pole {
+    height: 128px;
+  }
+
+  .hero__flag {
+    width: 68px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__title {
+    font-size: clamp(2rem, 7.8vw, 2.9rem);
+  }
+
+  .hero__description {
+    font-size: var(--pn-text-base);
+    line-height: 1.65;
+  }
+
+  .hero__actions .btn--lg {
+    padding: var(--pn-space-4) var(--pn-space-6);
+    font-size: var(--pn-text-base);
+  }
+
+  .hero__flag-rig {
+    right: 16px;
+    bottom: 64px;
+  }
+
+  .hero__flag-pole {
+    height: 108px;
+  }
+
+  .hero__flag {
+    width: 58px;
+  }
+}
+
+/* ---- Reduced motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll,
+  .hero__atmosphere,
+  .hero__flag {
+    animation: none !important;
+  }
+
+  .hero .btn {
+    transition: none !important;
+  }
+}

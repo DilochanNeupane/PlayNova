@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { trendingGames } from '../data/games';
+import GameCard from '../components/GameCard';
 
 export function getGameBySlug(slug) {
   return trendingGames.find(

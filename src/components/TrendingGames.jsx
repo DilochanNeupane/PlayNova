@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { trendingGames } from '../data/games'
 import GameCard from './GameCard'
 
@@ -14,18 +15,14 @@ export default function TrendingGames() {
               Discover what players are enjoying.
             </p>
           </div>
-          <a href="/explore" className="btn btn--sm trending-games__view-all">
+          <Link to="/explore" className="btn btn--sm trending-games__view-all">
             View All Games
-          </a>
+          </Link>
         </div>
 
         <div className="trending-games__grid">
-          {trendingGames.map((game, index) => (
-            <GameCard
-              key={game.id}
-              game={game}
-              variant={index === 0 ? 'featured' : index === 1 ? 'wide' : 'standard'}
-            />
+          {trendingGames.map((game) => (
+            <GameCard key={game.id} game={game} />
           ))}
         </div>
       </div>

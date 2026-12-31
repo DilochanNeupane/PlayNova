@@ -1,11 +1,11 @@
-export default function GameCard({ game, variant = 'standard' }) {
-  const { id, title, category, rating, reviewCount, playCount, image, accent } = game
+import { Link } from 'react-router-dom';
 
-  const isFeatured = variant === 'featured'
+export default function GameCard({ game, variant = 'standard' }) {
+  const { title, category, rating, playCount, image, accent } = game
 
   return (
-    <a
-      href={`/game/${title.toLowerCase().replace(/\s+/g, '-')}`}
+    <Link
+      to={`/game/${title.toLowerCase().replace(/\s+/g, '-')}`}
       className={`game-card game-card--${variant}`}
       aria-label={`Play ${title}, ${category}`}
     >
@@ -40,6 +40,6 @@ export default function GameCard({ game, variant = 'standard' }) {
           <span className="game-card__plays">{playCount}</span>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
